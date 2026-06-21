@@ -1,0 +1,100 @@
+{
+  "projectType": "saas",
+  "projectName": "Chainomics AI",
+  "projectDescription": "An AI-powered freight intelligence platform that aggregates 30+ real-time logistics signals—freight indexes, port congestion, border wait times, diesel prices, tariffs, weather, and social sentiment—into a single workspace so logistics teams can predict disruptions, model tariff exposure, vet carriers, and deploy autonomous AI agents.",
+  "theme": "luma",
+  "primaryColor": "#e55b6b",
+  "lightColor": "#6767e3",
+  "darkColor": "#0c0c0c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "account-setup",
+              "credits-and-pricing"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/risk-signals",
+              "features/freight-indices",
+              "features/ai-agents",
+              "features/shipment-management",
+              "features/carrier-intelligence"
+            ]
+          },
+          {
+            "group": "Tariff & Trade",
+            "pages": [
+              "trade/tariff-intelligence",
+              "trade/usmca-eligibility",
+              "trade/document-risk-scanner"
+            ]
+          },
+          {
+            "group": "Proprietary Indices",
+            "pages": [
+              "indices/overview",
+              "indices/mpai",
+              "indices/pfpi",
+              "indices/cbpsi",
+              "indices/ssi"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/tms-integrations",
+              "integrations/data-import"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/glossary",
+              "reference/methodology",
+              "reference/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time aggregation of 30+ logistics signals (port congestion, diesel, border waits, weather, tariffs, sentiment)",
+    "Autonomous no-code AI agents that monitor signals and send email alerts",
+    "AI-powered shipment disruption scoring with 0–100 risk probability per shipment",
+    "Tariff Intelligence Suite: scenario modeling, exposure analysis, USMCA eligibility wizard",
+    "FMCSA carrier vetting with all 7 BASIC safety scores",
+    "Document Risk Scanner for BOLs, invoices, and customs paperwork",
+    "Proprietary indices: MPAI, PFPI, CBPSI, SSI",
+    "Freight Indices Hub: cross-signal convergence, lagged correlations, and network visualization",
+    "3D interactive globe (Hermes View) with live risk overlays",
+    "Credit-based free tier with gamified Bronze → Silver → Gold → Platinum progression",
+    "AI Assistant (Ask Ms. Z) for natural-language logistics queries",
+    "TMS integrations with 9 major platforms (McLeod, MercuryGate, SAP TM, Oracle OTM, and more)",
+    "Live ocean vessel AIS tracking and border wait times at 25 US-Mexico/Canada crossings",
+    "Daily AI briefing emails personalized to user's industry and lanes"
+  ],
+  "publicApiSurface": [
+    "Dashboard: /shipment-dashboard (public, no auth required)",
+    "Freight Market Dashboard: /freight-market-dashboard (public)",
+    "Freight Indices Hub: /freight-indices-hub (public)",
+    "Multi-Agent Risk Prediction: /multi-agent-risk-prediction (public alpha)",
+    "Document Risk Scanner sample: /platform/documentriskscanner (no signup)",
+    "Ask Ms. Z: 5-question free trial on landing page (no auth)",
+    "Hermes View 3D Globe: /hermes-view (public)",
+    "Carrier search: natural language queries via /platform/carrierintelligence",
+    "USMCA Eligibility Wizard: /usmca-eligibility",
+    "AI Agent Builder: 6-step no-code wizard at /create-agent",
+    "CSV upload & PDF extraction for shipments at /shipments",
+    "TMS sync: McLeod, MercuryGate, TMW, BluJay, Oracle OTM, SAP TM, Manhattan, Blue Yonder, Descartes"
+  ]
+}

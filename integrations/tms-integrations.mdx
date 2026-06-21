@@ -1,0 +1,106 @@
+---
+title: "Connect Your TMS to Chainomics for Automatic Shipment Sync"
+sidebarTitle: "TMS Integrations"
+description: "Connect McLeod, MercuryGate, Oracle OTM, TAI TMS, Ascend TMS, and 4 more TMS platforms to Chainomics for automatic shipment sync and AI risk scoring."
+keywords: ["TMS integrations", "McLeod", "MercuryGate", "Oracle OTM", "TAI TMS", "Ascend TMS", "shipment sync"]
+---
+
+Chainomics supports direct integration with 9 major transportation management systems so your shipment portfolio stays current without manual exports or uploads. Once you connect your TMS, Chainomics pulls your current shipment data, assigns every load an AI-powered disruption risk score (0–100), and surfaces high-risk shipments on your Shipments dashboard — automatically.
+
+<Note>
+  Before you begin, obtain your TMS API endpoint URL and API key from your TMS administrator. Chainomics encrypts all credentials at rest and never stores them in plain text.
+</Note>
+
+## Supported TMS Platforms
+
+Chainomics integrates with the following nine platforms out of the box:
+
+<CardGroup cols={3}>
+  <Card title="McLeod" icon="truck">
+    Leading dispatch and brokerage platform powering LoadMaster and PowerBroker for full-cycle freight operations.
+  </Card>
+
+  <Card title="TMW Suite" icon="server">
+    Trimble's enterprise fleet and asset management suite built for large carriers and private fleets.
+  </Card>
+
+  <Card title="MercuryGate" icon="network-wired">
+    Multi-modal enterprise transportation management with advanced optimization and visibility across modes.
+  </Card>
+
+  <Card title="Oracle OTM" icon="database">
+    Global trade and transportation orchestration for complex, multi-leg international supply chains.
+  </Card>
+
+  <Card title="TAI TMS" icon="chart-network">
+    Full-lifecycle logistics and supply chain platform serving 3PLs, brokers, and shippers at scale.
+  </Card>
+
+  <Card title="dexCarga" icon="globe">
+    Latin America's freight management solution connecting shippers with carriers across the region.
+  </Card>
+
+  <Card title="Descartes Aljex" icon="route">
+    Purpose-built brokerage and 3PL management with integrated accounting and carrier sourcing.
+  </Card>
+
+  <Card title="Ascend TMS" icon="bolt">
+    Cloud-native TMS for brokers and shippers with built-in load boards and real-time tracking.
+  </Card>
+
+  <Card title="Revenova" icon="building">
+    TMS built natively on Salesforce CRM, unifying freight operations with customer relationship data.
+  </Card>
+</CardGroup>
+
+Don't see your TMS? [Contact us](https://www.chainomics.ai) to request an integration — new platforms are added every month.
+
+---
+
+## Connect Your TMS
+
+<Steps>
+  <Step title="Navigate to the TMS Connection tab">
+    In the Chainomics platform, go to **Shipments → Upload Shipments** and select the **TMS Connection** tab.
+  </Step>
+  <Step title="Select your TMS platform">
+    Choose your TMS from the platform grid. Each tile shows the platform name and product line (for example, McLeod shows _LoadMaster / PowerBroker_) so you can confirm you're selecting the right system.
+  </Step>
+  <Step title="Enter your connection credentials">
+    Provide the **API Endpoint URL** and **API Key** supplied by your TMS administrator. Chainomics masks your key immediately after entry and stores it encrypted at rest.
+  </Step>
+  <Step title="Test and authorize the connection">
+    Click **Test Connection**. Chainomics verifies the credentials against your TMS API. Once the verification succeeds, click **Continue** to move to the data-scope configuration, then click **Finish Setup & Import** to authorize the full connection.
+  </Step>
+  <Step title="Chainomics imports your shipments and begins risk scoring">
+    Chainomics pulls your current shipment portfolio in the background — you can navigate away during the import. When the import finishes, every shipment receives an AI disruption risk score (0–100) and appears in your **Shipments** dashboard.
+  </Step>
+</Steps>
+
+---
+
+## After the Connection
+
+Once your TMS is connected, Chainomics:
+
+- **Imports your shipment portfolio** — historical records (up to 12 months, based on your scope selection) and live active loads.
+- **Auto-scores every shipment** — each load is assigned a disruption risk score from 0 to 100, factoring in weather, port congestion, carrier safety, fuel conditions, border wait times, and active labor events along the route.
+- **Surfaces critical loads** — shipments scoring above the critical threshold are flagged for human-in-the-loop triage in the Shipments dashboard.
+
+### Sync Frequency
+
+During setup, you can configure automatic re-sync intervals (every 15, 30, or 60 minutes) or set sync to **manual only**. Manual syncs can be triggered at any time from the connected TMS tile in the TMS Connection tab.
+
+---
+
+## Credits Earned from TMS Connections
+
+<Tip>
+  Connecting your TMS earns AI credits toward your tier progression (Bronze → Silver → Gold → Platinum), which you can spend on features like Ask Ms. Z, tariff scenario modeling, and AI agent runs. Here's the credit schedule:
+
+  | Action | Credits Earned |
+  | --- | --- |
+  | First TMS connection (per platform) | \+100 cr one-time bonus |
+  | Historical import | \+0.1 cr per shipment record, capped at 100 cr per import |
+  | Live sync event | \+5 cr per sync event, up to 3 credit events per day |
+</Tip>

@@ -1,0 +1,150 @@
+---
+title: "Carrier Intelligence: FMCSA Vetting and Compliance"
+sidebarTitle: "Carrier Intelligence"
+description: "Use natural language to search carriers, pull all 7 FMCSA BASIC scores, monitor authority and insurance compliance, and automate contact re-verification."
+keywords: ["carrier intelligence", "FMCSA BASIC scores", "carrier vetting", "authority status", "insurance compliance", "safety scores", "natural language search"]
+---
+
+Chainomics surfaces the full depth of FMCSA carrier data in one place—no SAFER tab-switching required. Search by name, DOT number, or MC number using natural language, pull all seven BASIC safety scores in seconds, and keep contact records current with AI-driven re-verification via email, WhatsApp, or SMS.
+
+This page covers the carrier search workflow, all seven FMCSA BASIC categories, the Carrier Contacts and Re-Verification capabilities, the Carrier Network Map, and the Carrier Compliance monitoring suite.
+
+---
+
+## Search carriers
+
+<Tip>
+  The carrier search bar accepts **natural language queries**, not just DOT numbers. Try queries like:
+
+  - _"reefer carriers in Texas with Satisfactory FMCSA rating"_
+  - _"flatbed carriers in the Midwest with 50\+ power units"_
+  - _"dry van carriers near Atlanta with active authority"_
+
+  Chainomics routes the query to the appropriate FMCSA endpoint (by name, DOT, or MC number) and returns a ranked list of matching carriers with live authority status badges.
+</Tip>
+
+<Steps>
+  <Step title="Open Carrier Search">
+    Navigate to **Carrier Intelligence → FMCSA Carrier Search** in the sidebar, or go directly to `/carrier-search`. The search bar appears at the top of the page.
+  </Step>
+  <Step title="Enter your query">
+    Type a carrier name, DOT number, MC number, or a natural-language description. As you type, a dropdown populates with matching carriers—each showing the legal name, DOT/MC number, and an authority status badge (Active / Warning / Inactive).
+
+    Press **Enter** or select a result from the dropdown to load full carrier details.
+
+    Recent searches are cached for 24 hours and displayed as chips below the search bar for one-click re-access.
+  </Step>
+  <Step title="Review carrier details">
+    The carrier detail view is organized into tabbed panels: **Profile**, **Fleet**, **Violations**, **Safety / CSA**, **Shipper Network**, **Authority Health**, **Authority History**, **Insurance**, **Rejections**, **Revocations**, and **BOC-3**.
+
+    The header shows the carrier's legal name, DOT/MC numbers, physical address, power units, total drivers, and safety rating at a glance.
+  </Step>
+  <Step title="Add to your carrier network">
+    Click **Add to Network** to save the carrier and its FMCSA-sourced contact data (phone, cell, fax, email, company officers) to your Carrier Contacts list. If the carrier is already in your network, an **Update from Census** button appears instead, which overwrites the contact record with the latest FMCSA Census data.
+  </Step>
+  <Step title="Export a carrier report">
+    Click **Export PDF** to download a full carrier intelligence report. The PDF includes: identity, contact, operating authority, equipment matrix, cargo authorization, fleet and driver counts, violation summary, OOS rates versus national averages, and shipper network analysis.
+  </Step>
+</Steps>
+
+---
+
+## FMCSA BASIC scores
+
+Every carrier result includes all **seven BASIC (Behavior Analysis and Safety Improvement Category)** scores from the FMCSA Safety Measurement System (SMS). Scores are reported as percentiles (0 = best, 100 = worst) with the FMCSA intervention threshold and an Alert / OK indicator.
+
+<CardGroup cols={2}>
+  <Card title="Unsafe Driving" icon="shield-alert">
+    Measures speeding, reckless driving, improper lane change, and inattention violations from roadside inspections and crash reports. High percentiles indicate a pattern of dangerous driving behavior.
+  </Card>
+
+  <Card title="Hours of Service (HOS) Compliance" icon="clock">
+    Tracks violations of federal hours-of-service regulations—log falsification, driving beyond limits, and rest-break non-compliance. HOS violations correlate strongly with fatigue-related crash risk.
+  </Card>
+
+  <Card title="Driver Fitness" icon="user-check">
+    Covers driver qualification failures: operating without a valid CDL, disqualified or out-of-service drivers at the wheel, and medical certificate non-compliance.
+  </Card>
+
+  <Card title="Controlled Substances / Alcohol" icon="flask-conical">
+    Flags positive drug and alcohol test results, refusals to test, and use or possession violations. Any presence here is a critical compliance signal warranting immediate review before tendering a load.
+  </Card>
+
+  <Card title="Vehicle Maintenance" icon="wrench">
+    Tracks brake defects, tire failures, lighting violations, and other equipment defects found during roadside inspections. High percentiles indicate a fleet with systemic maintenance issues.
+  </Card>
+
+  <Card title="Hazardous Materials Compliance" icon="triangle-alert">
+    Monitors HazMat placard violations, packaging failures, and shipping paper deficiencies. Critical for any shipper or broker moving regulated materials under 49 CFR 172.
+  </Card>
+
+  <Card title="Crash Indicator" icon="car-crash">
+    Reflects involvement in DOT-recordable crashes relative to the carrier's miles driven. This category is comparative—it shows how a carrier's crash rate compares to peers in similar operating conditions.
+  </Card>
+</CardGroup>
+
+In addition to BASIC scores, the carrier detail view includes:
+
+- **Authority status**: Active, Conditional, or Inactive, with the effective date
+- **Inspection history**: violation counts, out-of-service totals, and OOS rates versus national averages for driver, vehicle, and HazMat categories
+- **Dockets**: all MC/FF/MX docket numbers and their status codes
+
+---
+
+## Carrier Contacts
+
+The **Carrier Contacts** module stores verified contact records for each carrier in your network. Each record includes:
+
+| Field | Description |
+| --- | --- |
+| Primary contact name | Company officer or dispatch contact |
+| Primary email | FMCSA Census email or verified address |
+| Mobile phone | Office and cell numbers from Census |
+| WhatsApp handle | Optional, added during verification |
+| Preferred channel | Email, Phone, or WhatsApp |
+| Language preference | English or Spanish (default: English) |
+| Verification status | Unverified / Verified / Stale |
+| Contact source | FMCSA Census \+ physical address citation |
+
+Contacts are sourced from FMCSA Census data on first save and can be updated at any time by clicking **Update from Census** on the carrier detail page.
+
+---
+
+## AI-Driven Re-Verification
+
+Carrier contact data goes stale quickly. Chainomics automates the re-verification process through the **AI-Driven Re-Verification** workflow:
+
+1. The platform identifies contacts that are Unverified or have passed a configured staleness threshold (e.g., 90 days since last verification)
+2. An automated outreach message is sent via **email**, **WhatsApp**, or **SMS**—using the carrier's preferred channel
+3. The carrier confirms or corrects their dispatch details; the record is updated and the verification date is stamped
+4. Stale-record flags surface in the Carrier Contacts list so your team can monitor re-verification progress
+
+Nothing sends without a human reviewing the outreach queue. The re-verification feature is designed for scheduled quarterly cadence but can be triggered manually at any time.
+
+---
+
+## Carrier Network Map
+
+The **Carrier Network Map** provides a **geographic view of carrier operations and lane coverage** based on inspection records and operating authority data. Use it to:
+
+- Identify carriers with strong coverage in a specific region or corridor
+- Visualize the geographic spread of a carrier's inspection history (i.e., where they actually operate)
+- Spot carriers whose operating area doesn't match their stated authority
+
+---
+
+## Carrier Compliance monitoring
+
+The **Carrier Compliance** suite monitors the regulatory health of every carrier in your network on an ongoing basis. Coverage includes:
+
+| Signal | What is monitored |
+| --- | --- |
+| **Authority health** | Active / Conditional / Inactive status changes |
+| **Insurance compliance** | BIPD, Cargo, and Bond coverage against required minimums; cancellation and replacement history |
+| **BOC-3 process agent** | Filing presence and gaps that would block interstate authority |
+| **Rejected forms** | MCS-150 and related filing rejections that affect compliance standing |
+| **Revocation early warning** | Pending and imminent authority revocations surfaced before the FMCSA effective date |
+
+When Chainomics detects a compliance change—an insurance lapse, a revocation filing, a BASIC score crossing the alert threshold—it surfaces the carrier in the Compliance digest and, if you have the FMCSA Compliance Agent configured, sends an email alert to your team.
+
+Every score and flag links back to the SAFER, L&I, or Census filing it came from. No proxy scores, no black-box ratings.

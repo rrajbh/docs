@@ -1,0 +1,91 @@
+---
+title: "SSI: Social Sentiment Index for Logistics Companies"
+sidebarTitle: "SSI"
+description: "SSI scans four Reddit logistics subreddits twice daily to produce Bullish, Bearish, or Neutral scores per company—a 24–48 hour leading indicator."
+keywords: ["SSI", "Social Sentiment Index", "Reddit sentiment", "logistics companies", "bullish bearish", "sentiment analysis", "leading indicator"]
+---
+
+Use the Social Sentiment Index (SSI) to catch early reputation and service-quality signals about carriers and logistics partners before they become mainstream news. This page explains how Chainomics computes the SSI, what each sentiment label means, and how shippers and carriers interpret twice-daily updates to stay ahead of the market.
+
+## What SSI Is
+
+The SSI is a **twice-daily aggregation of Reddit sentiment** for logistics companies operating in North America. Chainomics scans posts, comments, and discussion threads across four freight-focused subreddits, scores each mention as Bullish, Bearish, or Neutral, and produces a percentage breakdown per company or topic.
+
+Because community discussion on Reddit often reflects operational realities—service failures, capacity crunches, carrier issues, or positive market moves—**sentiment shifts in the SSI frequently surface 24–48 hours before the same signals appear in industry news, earnings reports, or stock-price moves**.
+
+<Note>
+  The 24–48 hour leading indicator relationship is based on observed patterns between Reddit discussion spikes and subsequent news coverage or market price movements for logistics companies. SSI is an early-warning signal, not a guarantee. Treat an SSI shift as a prompt to investigate further, not as a final verdict.
+</Note>
+
+## Subreddits Monitored
+
+Chainomics pulls and scores posts from four subreddits, each with a distinct community lens on North American logistics:
+
+<AccordionGroup>
+  <Accordion title="r/logistics">
+    The broadest of the four communities, r/logistics covers supply chain strategy, 3PL selection, warehouse operations, freight pricing, and industry news. Discussions here often reflect the perspective of logistics managers, operations directors, and supply chain analysts. Sentiment spikes in r/logistics frequently signal broader operational or strategic concerns about specific carriers or service providers that haven't yet made trade press.
+  </Accordion>
+
+  <Accordion title="r/Truckers">
+    r/Truckers is the voice of professional truck drivers and owner-operators. Posts cover pay disputes, carrier behavior, load board conditions, equipment issues, and day-to-day operational realities. Negative sentiment spikes in r/Truckers often precede capacity withdrawal from specific carriers or lanes—making this community a valuable early signal for shipper-side capacity planning.
+  </Accordion>
+
+  <Accordion title="r/freight">
+    r/freight attracts freight brokers, dispatch professionals, and logistics coordinators. Discussions center on load board activity, rate trends, carrier vetting, and broker-carrier relationships. Sentiment in r/freight is particularly predictive of near-term spot-rate sentiment and carrier reliability perceptions that precede formal market reporting.
+  </Accordion>
+
+  <Accordion title="r/supplychain">
+    r/supplychain covers macro-level supply chain topics including port congestion, trade policy, inventory management, and tech adoption. This community includes students, analysts, and practitioners, so sentiment here often reflects emerging awareness of industry-wide disruptions before they become widely reported.
+  </Accordion>
+</AccordionGroup>
+
+## Output: Bullish, Bearish, and Neutral Breakdowns
+
+For each tracked company or topic, the SSI produces:
+
+| Label | Meaning |
+| --- | --- |
+| **Bullish** | Net positive sentiment — community discussion is favorable about the company's service, pricing, capacity, or outlook |
+| **Neutral** | Mixed or balanced sentiment — community discussion is informational without strong positive or negative lean |
+| **Bearish** | Net negative sentiment — community discussion highlights service failures, capacity issues, pricing concerns, or reputational problems |
+
+The SSI displays the **percentage of mentions** in each bucket so you can see not just the direction of sentiment but how decisively the community leans. A company with 75% Bearish and 10% Bullish is a different risk signal than one with 45% Bearish and 40% Bullish.
+
+## Update Frequency
+
+The SSI runs **twice daily**:
+
+- **Morning scan** — captures overnight Reddit activity and early-morning discussion
+- **Afternoon scan** — captures the day's peak-engagement discussion window
+
+The twice-daily cadence means that by the time you start your workday, you already have a fresh sentiment read on the carriers and logistics partners you're working with that day.
+
+## Key Use Case: Spot Early Signals Before Mainstream News
+
+Shippers and carriers use SSI to:
+
+1. **Vet carriers before tendering loads** — if a carrier has a sudden SSI Bearish spike, investigate before committing freight.
+2. **Monitor strategic partners** — track the SSI for your key 3PLs, carriers, or freight brokers and set up an AI agent alert for significant sentiment shifts.
+3. **Identify capacity risk** — a Bearish spike in r/Truckers for a specific carrier often precedes capacity withdrawal on that carrier's lanes.
+4. **Correlate with operational signals** — if SSI goes Bearish on a carrier at the same time MPAI is showing elevated port congestion, the compounding pressure on your supply chain is significant.
+5. **Ask Ms. Z for a summary** — open the AI copilot and ask _"What is the current social sentiment for XPO Logistics?"_ to get a narrative summary with context from the latest SSI scan.
+
+## Where to Find SSI
+
+Navigate to **Social Sentiment** in the sidebar. The page shows:
+
+- A per-company mention tracker with Bullish / Bearish / Neutral breakdown
+- Trending topics across all four subreddits
+- Top posts by engagement so you can read the source community discussion directly
+- A 28-day sentiment trend chart showing how bullish sentiment has tracked over the past month
+- Country filters (US / Canada / Mexico) to scope the view to your relevant region
+
+## Privacy and Data Collection
+
+<Note>
+  SSI aggregates **publicly available Reddit posts and comments only**. Chainomics does not collect, store, or process any private user data, direct messages, or non-public community content. All Reddit data processed by the SSI is sourced from public subreddit feeds and is subject to Reddit's standard public content policies.
+</Note>
+
+## Data Attribution
+
+The SSI is proprietary intellectual property of Chainomics. Raw community data is sourced from **public Reddit subreddit feeds** (r/logistics, r/Truckers, r/freight, r/supplychain). Chainomics applies proprietary sentiment scoring to classify and aggregate mentions but does not alter, store private, or re-license raw post content.

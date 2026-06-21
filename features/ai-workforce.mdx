@@ -1,0 +1,102 @@
+---
+title: "AI Workforce: Autonomous Logistics Agents with Tiered Human Oversight"
+sidebarTitle: "AI Workforce"
+description: "The Chainomics AI Workforce is a roster of always-on logistics agents — Aria, Cole, Tara, Penn, Nova, Drew, Brie, and Indra — that watch live signals, draft or execute actions, and route approvals to humans based on configurable autonomy levels (L0–L3)."
+keywords: ["AI Workforce", "digital workforce", "autonomous agents", "Chainomics", "logistics AI", "L0 L1 L2 L3 autonomy", "approval inbox", "shipment triage", "carrier compliance", "tariff impact", "disruption watch"]
+---
+
+The Chainomics **AI Workforce** is a roster of always-on autonomous agents that continuously watch live logistics signals — shipments, FMCSA authority, tariff and policy changes, freight rate indices, weather, port congestion, border wait times, and more — and act on your behalf within boundaries you set. Each agent has a defined role, a watch list, a set of auto-actions it can take, and a set of actions that always require human approval. Unlike the single-purpose **Agent Builder** templates (which fire email alerts when a threshold trips), workforce agents reason over multi-step workflows, write to your data, and escalate to a human when autonomy stops and judgement begins.
+
+Every workforce run consumes credits from your account balance. Credit usage scales with the autonomy level, the number of data sources scanned per run, and whether the agent took action or only drafted one for approval. Monitor consumption from the **Run History** tab on each agent's profile, and pending decisions from the **Approval Inbox** at `/workforce/approvals`.
+
+---
+
+## The four autonomy levels
+
+Every workforce agent operates at one of four autonomy levels. The level controls what the agent is allowed to do without a human in the loop, and is configurable per agent and per action type via the **Policy Editor**.
+
+| Level | Label | Behavior |
+| --- | --- | --- |
+| **L0** | Notify | Alert only. The agent observes and emails you. It takes no action and writes nothing to your data. |
+| **L1** | Suggest | The agent drafts an action and queues it in the Approval Inbox. Nothing executes until a human approves. |
+| **L2** | Act \+ Notify | The agent executes the action, then notifies you. An undo window is available for reversible actions. |
+| **L3** | Act | Fully autonomous. The agent executes silently and writes to the audit log. Notification fires only on error. |
+
+Hard constraint: action steps that mutate external systems (send email, TMS write) cannot run at L0 or L1 without an upstream `wait_for_approval` step. The workflow executor rejects the run otherwise.
+
+---
+
+## The roster
+
+Chainomics ships eight built-in workforce agents. Each is pre-configured and ready to hire from `/workforce/roster`. You can adjust their autonomy level, schedule, and policy at any time — the configuration is per-tenant and never shared across accounts.
+
+## Aria — Shipment Triage Officer
+
+Watches your active shipments alongside weather, port, border, and BWTI feeds. Auto-actions: re-flag risk, generate reroute suggestions, snooze low-risk loads. Requires approval to cancel/rebook a load or change carrier assignment. Default level: **L1**.
+
+## Cole — Carrier Compliance Monitor
+
+Monitors FMCSA authority, insurance currency, and BOC-3 filings for every carrier on your watchlist. Auto-actions: pause a carrier, log a compliance incident, request documents. Requires approval to remove from the approved list or issue a safety advisory. Default level: **L1**.
+
+## Tara — Tariff Impact Responder
+
+Reacts to policy changes that shift tariff exposure — Federal Register entries, CIT rulings, HTS chapter changes. Auto-actions: recompute exposure, tag affected SKUs, draft a customer notice. Requires approval to send the customer notice or approve repricing. Default level: **L1**.
+
+## Penn — Procurement Sentinel
+
+Keeps quotes and contracts aligned with the market by watching EIA diesel, freight rate indices, spot feeds, and your RFP registry. Auto-actions: re-quote stale RFPs, flag off-market contracts. Requires approval to issue a rate confirmation or approve a rate revision. Default level: **L1**.
+
+## Nova — Disruption Watch (24/7)
+
+Continuous monitor for events that can break the network — NOAA alerts, GDELT geopolitical signals, port congestion spikes, labor strikes, airspace closures. Auto-actions: open an incident, attach affected shipments, page the on-call user. Requires approval to send customer-facing disruption communications. Default level: **L2**.
+
+## Drew — Document Risk Scanner
+
+First-pass review of BOLs, commercial invoices, packing lists, and SEDs uploaded to DRS. Auto-actions: classify, extract HTS codes, flag missing fields, request reuploads. Requires approval to approve a document for customs filing or override a classification. Default level: **L1**.
+
+## Brie — Daily Briefing Editor
+
+Composes the AM and PM digest from every other agent's run log plus the proprietary index signals (MPAI, CMHI, PFPI, CBPSI, NAI, FIH, LMI). Auto-actions: compose and distribute the digest, build the weekend roll-up. Default level: **L2**.
+
+## Indra — Index Watch Officer (Notify-only)
+
+Watches proprietary and public freight indices — MPAI, CMHI, PFPI, CBPSI, NAI, FIH, LMI, SCFI, FBX, BDI, DAT, TAC, BAI, diesel — and emails you when moves cross your thresholds. Indra never takes action. Default level: **L0**.
+
+---
+
+## The Approval Inbox
+
+When an agent drafts an action that requires sign-off, it lands in the **Approval Inbox** at `/workforce/approvals`. Each pending approval shows:
+
+- The agent that drafted the action and the run that produced it
+- An **action preview** — the exact payload that will execute if approved
+- A **reasoning excerpt** — the agent's short justification from its `llm_reason` step
+- The watched signals and inputs that triggered the draft
+- An **expires at** timestamp (default 4 hours) — approvals auto-cancel if not acted on in time
+
+Approve to resume the workflow at the next step. Reject to terminate the run; the agent logs the rejection and incorporates it on the next cycle. Every decision is written to `agent_audit_log` with the autonomy level in effect at the time.
+
+---
+
+## Managing your workforce
+
+Navigate to `/workforce/roster` for the full roster view, `/workforce/health` for run-rate, success-rate, and credit-cost dashboards across all agents, and each agent's profile page to edit policy.
+
+**Per-agent controls**:
+
+- **Hire / Pause** — toggle whether the agent runs on its schedule
+- **Policy Editor** — set the default autonomy level and override per action type (e.g., let an agent run at L2 generally but require approval specifically for `send_email`)
+- **Run History** — table of recent runs with status, steps executed, credits consumed, and any reasoning excerpts
+- **Audit Log** — every autonomous or approved action, with the payload and the decision path
+
+**Demo mode**: unauthenticated visitors see a sandbox workforce. Every action is in-memory and resets on refresh — sign in to hire real agents that persist and act on your tenant data.
+
+---
+
+## Ask Ms. Z
+
+Each workforce page exposes the **Ask Ms. Z** sidebar pre-scoped to the agent in view. Ask things like _"Why did Cole pause Carrier #1234 yesterday?"_ or _"Show Tara's last five approved repricing actions"_ and Ms. Z queries the run log and audit trail directly.
+
+## Data Attribution
+
+The AI Workforce orchestration layer, autonomy model, and approval workflow are proprietary intellectual property of Chainomics. Underlying signals are sourced from **FMCSA**, **U.S. Customs and Border Protection**, **Bureau of Transportation Statistics**, **EIA**, **NOAA**, **GDELT**, **the Federal Register**, and the U.S. Court of International Trade, in addition to Chainomics' proprietary indices. Chainomics normalizes, scores, and routes these signals but does not alter or re-license the underlying source data.

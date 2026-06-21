@@ -1,0 +1,85 @@
+---
+title: "NAI: Nearshoring Activity Index for US-Mexico Manufacturing Migration"
+sidebarTitle: "NAI"
+description: "NAI is a monthly signed composite (-100 to +100) measuring the pace and depth of manufacturing supply chain migration from Asia into Mexico. High NAI scores forecast sustained northbound freight demand on US-Mexico corridors over a 6-18 month horizon."
+keywords: ["NAI", "Nearshoring Activity Index", "US-Mexico manufacturing", "IMMEX", "FDI", "Laredo", "El Paso", "Nogales", "USMCA", "cross-border freight"]
+---
+
+Use the Nearshoring Activity Index (NAI) to anticipate structural shifts in US–Mexico northbound freight demand before they show up in your lane volumes. This page explains how Chainomics computes the NAI, which underlying signals it aggregates, and how freight forwarders, 3PLs, and cross-border brokers use it to commit capacity, expand fleets, and price multi-year contracts on Mexico-origin lanes.
+
+## What NAI Is
+
+The NAI is a **signed composite score in the range −100 to \+100** measuring the structural momentum of manufacturing supply chain migration from Asia into Mexico — commonly referred to as _nearshoring_. Unlike short-horizon freight signals (CBPSI, PFPI), NAI is built to detect **slow-moving structural shifts** that drive sustained corridor-level freight demand over **6–18 months**.
+
+A rising NAI tells you that the underlying factories, employment base, and trade flows feeding Mexico-origin US imports are expanding. A falling NAI tells you the opposite — capacity formation is stalling, employment is contracting, or US import share is rotating away from Mexico.
+
+## The Three Layers Monitored
+
+Chainomics organizes nine underlying signals into three layers, each measuring a distinct stage in the nearshoring pipeline:
+
+| Layer | Stage | Lead Time | What It Tells You |
+| --- | --- | --- | --- |
+| **L1 — Capacity Formation** | Money, factories, energy | 12–24 months | Where future production will physically come from |
+| **L2 — Production Activity** | Employment, PMI, output | 6–12 months | What is being produced today |
+| **L3 — Trade Integration** | Truck crossings, US import share, USMCA use | 1–6 months | What is already crossing the border |
+
+Capacity leads production, production leads trade. NAI reads all three simultaneously so divergences (e.g., FDI surging while truck volume flat) become visible as early warning.
+
+## The Three Components and Weights
+
+| Component | Weight | What It Measures |
+| --- | --- | --- |
+| **L1 — Capacity Formation** | 30% | Manufacturing FDI flows (Banxico), IMMEX establishment counts (INEGI), and industrial electricity consumption in border states (SENER) |
+| **L2 — Production Activity** | 40% | IMMEX manufacturing employment (INEGI), Mexico Manufacturing PMI (IMEF), and IGAE industrial production (INEGI) |
+| **L3 — Trade Integration** | 30% | Northbound truck crossings (BTS), Mexico's share of US imports in HTS 84/85/87/90 (Census), and USMCA preference utilization (CBP) |
+
+Total weighting: 30% \+ 40% \+ 30% = 100%.
+
+**Methodology:** Each underlying signal is z-scored against its trailing 36-month window, capped at ±3 standard deviations to prevent single-month outliers from dominating, then combined inside its layer (equal weight) and across layers using the percentages above. The composite is rescaled to a signed −100…\+100 range.
+
+**Data sources:** Banco de México (Sistema de Información Económica), INEGI (IMMEX and BIE), IMEF (Indicadores IMEF), SENER (SIE), Bureau of Transportation Statistics, US Census USA Trade Online, and US Customs and Border Protection. Recomputed monthly after the Mexican statistical agencies release their respective series.
+
+## How to Read the Score
+
+| Regime | Score Range | Meaning |
+| --- | --- | --- |
+| **Decelerating** | −100 to −6 | FDI withdrawal, employment contraction, or US-import share losses. Nearshoring tailwind is fading. Expect structural softening on cross-border lanes; do not extend long-tenor capacity commitments without re-pricing. |
+| **Stable** | −5 to \+4 | No directional signal. Monitor L1 leading inputs (FDI, IMMEX establishment counts) for the next inflection. |
+| **Building** | \+5 to \+29 | Capacity and production rising, trade integration still catching up. Capacity is being built ahead of freight demand — a setup for an inflection 6–12 months out. |
+| **Accelerating** | \+30 to \+100 | All three layers moving positively. Sustained northbound volume growth highly likely within 6–12 months on Laredo, El Paso, and Nogales corridors. Capacity tightening on US-side dry van and IMC drayage is probable. |
+
+A persistent positive NAI is structurally bullish for **Laredo, El Paso, Nogales, and Otay Mesa** northbound dry van and intermodal lanes. A persistent negative NAI is the inverse signal — capacity overbuild risk on the same corridors.
+
+<Tip>
+  Cross-reference NAI with **CBPSI** and **border wait times** in the Cross Border section of the sidebar. NAI tells you whether the structural setup supports a multi-quarter capacity buildout; CBPSI and wait times tell you whether short-term congestion is already manifesting on the corridors that NAI implies. A high NAI alongside repeated CBPSI Elevated/High prints is the strongest signal that long-tenor capacity commitments will be defensible.
+</Tip>
+
+## Relationship to CBPSI and MPAI
+
+NAI is a **structural** signal; CBPSI is a **cyclical/seasonal** signal; MPAI is a **maritime substitution** signal. They are designed to be read together.
+
+- **NAI ↑ \+ CBPSI ↑ (sustained):** Nearshoring is converting into real, congesting border throughput. Highest-confidence setup for expanding US-side dry van and reefer capacity on cross-border corridors.
+- **NAI ↑ \+ MPAI deteriorating at West Coast ports:** Asia-origin US imports are being rerouted via Mexico land entry. Expect intermodal demand to flow toward Texas and Arizona gateways instead of LA/LB drayage.
+- **NAI ↓ \+ USMCA utilization falling:** Mexico-origin freight share is shrinking; reposition capacity assumptions away from Laredo-centric models.
+
+Use the **Freight Indices Hub cross-signal explorer** to view NAI alongside CBPSI, MPAI, and USMCA utilization and confirm whether the structural and cyclical signals are aligned.
+
+## Key Use Case: Commit Multi-Quarter Capacity on Mexico-Origin Lanes
+
+Freight forwarders, 3PLs, and asset-based carriers with US-Mexico exposure use NAI to:
+
+1. **Justify multi-year contract pricing** with shippers on Laredo, El Paso, and Nogales corridors when L1 (Capacity Formation) is already in Accelerating territory — the freight demand is structurally signed up before it physically arrives.
+2. **Time fleet expansion and driver hiring** on cross-border domiciles 6–9 months ahead of the lane-volume inflection that L2/L3 signals project.
+3. **Detect substitution risk early** — when NAI rolls over while CBPSI stays elevated, the elevated CBPSI is likely a temporary seasonal spike on a fading structural base; do not over-commit reefer.
+4. **Re-evaluate Asia-direct ocean contracts** when NAI accelerates and West Coast MPAI deteriorates simultaneously — the Mexico land-bridge alternative is gaining real cost-time competitiveness.
+5. **Set automated alerts** — use the Chainomics AI Agent builder with the **Logistics Overview Agent** template and add NAI regime transitions (Stable → Building → Accelerating) as trigger conditions.
+
+## Where to Find NAI
+
+- **Sidebar** → Cross Border → Nearshoring Activity Index (NAI tab)
+- **Freight Indices Hub** at [chainomics.ai/freight-indices-hub](https://www.chainomics.ai/freight-indices-hub) — pair NAI with CBPSI, MPAI, and USMCA utilization in the signal explorer
+- **Ask Ms. Z** — type _"What is the current NAI regime and is the L1 capacity layer still leading?"_
+
+## Data Attribution
+
+The NAI is proprietary intellectual property of Chainomics. Raw input data is sourced from **Banco de México (SIE)**, **INEGI (IMMEX and BIE)**, **IMEF (Indicadores IMEF)**, **SENER (SIE)**, **Bureau of Transportation Statistics (BTS)**, **US Census USA Trade Online**, and **US Customs and Border Protection (CBP)**. Chainomics normalizes, z-scores, and weights these values for display but does not alter or re-license the underlying government or statistical-agency data.

@@ -1,0 +1,71 @@
+---
+title: "PFPI: Produce Freight Pressure Index and Capacity Signals"
+sidebarTitle: "PFPI"
+description: "PFPI predicts reefer capacity tightening on produce corridors from USDA AMS data. A score above 65 precedes truckload spot-rate spikes by 5–10 days."
+keywords: ["PFPI", "Produce Freight Pressure Index", "reefer capacity", "USDA AMS", "produce corridors", "truckload spot rates", "capacity tightening"]
+---
+
+Use the Produce Freight Pressure Index (PFPI) to anticipate reefer capacity tightening and spot-rate spikes on produce-heavy freight lanes before they hit the open market. This page explains how Chainomics computes the PFPI, how to read each band, and how brokers and shippers put this leading indicator to work.
+
+## What PFPI Is
+
+The PFPI is a **0–100 score** that predicts capacity tightening in produce-heavy freight corridors across North America. It aggregates commodity price movement, shipment volume acceleration, and shipper forward-looking pressure into a single number that moves **5–10 days ahead** of observable spot-rate changes.
+
+<Note>
+  The 5–10 day lead time is based on historical observation of PFPI movements versus subsequent DAT truckload spot-rate data on produce corridors. When PFPI rises above 65, capacity typically tightens and rates follow within that window. Use PFPI to pre-book capacity or hedge lane costs before the market catches up.
+</Note>
+
+## The Three Components and Weights
+
+Chainomics weights three USDA AMS-sourced signals to compute the PFPI:
+
+| Component | Weight | What It Measures |
+| --- | --- | --- |
+| **Price velocity** | 40% | How fast produce prices are rising at USDA shipping points — a leading indicator of demand pressure building on freight lanes |
+| **Volume acceleration** | 30% | How quickly produce shipment volumes are growing above the trailing baseline — signals carriers will be in high demand imminently |
+| **Movement expectation** | 30% | Shipper forward-looking pressure derived from USDA AMS movement reports — captures planned shipment demand before trucks are booked |
+
+Total weighting: 40% \+ 30% \+ 30% = 100%.
+
+**Data source:** All three components are computed from **USDA Agricultural Marketing Service (AMS)** Specialty Crops shipping point reports, updated daily after each USDA AMS release.
+
+## How to Read the Score
+
+| Band | Score Range | Meaning |
+| --- | --- | --- |
+| **Low** | 0–29 | Reefer capacity expected to remain available. No produce-driven tightening anticipated. |
+| **Moderate** | 30–49 | Early signals of volume increase. Monitor for acceleration. Consider pre-positioning capacity. |
+| **Elevated** | 50–69 | Multiple commodities showing volume surges. Reefer capacity likely tightening within 1–2 weeks. |
+| **High** | 70–89 | Strong convergence across volume, price, and movement signals. Expect spot rate increases and tender rejections. |
+| **Critical** | 90–100 | Historically rare. Multiple commodities surging simultaneously. Capacity crisis probable. |
+
+## Key Use Case: Pre-Book Before the Market Moves
+
+Brokers and shippers use PFPI as an early-warning system for produce lane capacity. When PFPI climbs toward the Elevated or High band:
+
+1. **Pre-book reefer capacity** on affected corridors before carriers see full demand and raise spot rates.
+2. **Notify procurement teams** that lane costs are likely to increase within the week so they can adjust budgets or customer commitments.
+3. **Combine with CBPSI** — if CBPSI is also rising, cross-border US–Mexico lanes will be the tightest. See the [CBPSI page](/indices/cbpsi) for gateway-specific signals.
+4. **Set a PFPI alert agent** — use the Chainomics **Freight Index Agent** template in AI Agents to trigger an email whenever PFPI crosses your chosen threshold.
+
+## PFPI Corridor Breakdown
+
+The PFPI page in the platform breaks the national composite score down by individual produce corridor (e.g., Yuma AZ, Salinas CA, Nogales AZ). Each corridor card shows:
+
+- The composite score and interpretation band
+- Per-component sub-scores for price velocity, volume acceleration, and movement expectation
+- Contributing commodity list (e.g., lettuce, berries, tomatoes)
+- Confidence level based on the number of commodities with active USDA AMS reports
+
+Expand any corridor card to see the 7-day sparkline and the specific commodities driving pressure.
+
+## Where to Find PFPI
+
+- **Sidebar** → Produce Indices → Produce Freight Pressure Index
+- **Cross Border** section (for lanes where PFPI and CBPSI overlap)
+- **Freight Indices Hub** at [chainomics.ai/freight-indices-hub](https://www.chainomics.ai/freight-indices-hub) — pair PFPI with CBPSI or MPAI in the cross-signal explorer to identify multi-signal convergence
+- **Ask Ms. Z** — type _"Is PFPI rising this week? Which corridors should I watch?"_
+
+## Data Attribution
+
+The PFPI is proprietary intellectual property of Chainomics. Raw input data is sourced from **USDA Agricultural Marketing Service (AMS)** Specialty Crops shipping point and movement reports. Chainomics normalizes and weights these values but does not alter or re-license the underlying government data.

@@ -1,0 +1,111 @@
+---
+title: "CMHI: Carrier Market Health Index"
+sidebarTitle: "CMHI"
+description: "CMHI is Chainomics' composite 0–100 carrier capacity score built from three weekly signals: FMCSA net authority change, BLS truck payroll, and EIA diesel price. A score above 70 signals an expanding carrier market; below 30 signals contraction."
+keywords: ["CMHI", "Carrier Market Health Index", "carrier capacity", "FMCSA authority", "BLS truck payroll", "EIA diesel", "market health"]
+---
+
+# CMHI: Carrier Market Health Index — Truckload Capacity Health
+
+> CMHI is Chainomics' composite 0–100 carrier capacity score built from three weekly signals: FMCSA net authority change, BLS truck payroll, and EIA diesel price. A score above 70 signals an expanding carrier market; below 30 signals contraction.
+
+Use the Carrier Market Health Index (CMHI) to gauge the structural health of the US truckload carrier market before you commit to freight contracts or rate negotiations. This page explains how Chainomics computes the CMHI, what each score band means for your procurement strategy, and what actions to take when the index moves.
+
+## What CMHI Is
+
+The CMHI is a **composite 0–100 score** that measures the health and capacity trajectory of the US truckload carrier market by aggregating three underlying signals from FMCSA, BLS, and EIA. A single weekly number replaces hours of manual analysis across authority filings, payroll reports, and fuel price data.
+
+Higher scores indicate a healthier, capacity-expanding carrier market. **A score above 70 signals that capacity is expanding**—rates are likely to soften and shipper leverage is rising. **A score below 30 signals that capacity is contracting**—carriers are exiting the market and freight rates are likely to tighten.
+
+## The 3 Underlying Signals
+
+Chainomics combines three public data signals to compute the CMHI:
+
+| # | Signal | Source | Cadence | Weight | Direction |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Net Authority Change (NAC) | FMCSA Operating Authority | Weekly | 50% | Higher = more carriers entering market |
+| 2 | Truck Transportation Payroll | BLS CES Series CEU4348400001 | Monthly (interpolated weekly) | 30% | Higher = more trucking employment |
+| 3 | Retail On-Highway Diesel Price | EIA Series EMD\_EPD2D\_PTE\_NUS\_DPG | Weekly | 20% | Higher = more carrier cost pressure (inverted) |
+
+Each signal is **z-scored against its own rolling baseline** to remove seasonal patterns and absolute-level differences before weighting. The NAC signal uses a 4-week rolling mean z-scored against a 52-week baseline. BLS payroll uses a month-over-month percent change z-scored against a 24-month baseline. EIA diesel uses a 26-week moving average z-score with a 52-week outlier gate.
+
+## How the Score Is Calculated
+
+```text
+CMHI = linear map to [0, 100] of (
+  (0.50 × NAC z-score)
+  + (0.30 × BLS payroll z-score)
+  − (0.20 × EIA diesel z-score)      ← inverted: high fuel cost subtracts
+)
+```
+
+The weighted composite z-score is mapped linearly onto the 0–100 scale anchored at the 52-week min/max of observed composite values. Chainomics recomputes the CMHI **weekly**, each time a new NAC aggregation or EIA release is available. BLS payroll is carried forward on a weekly interpolation between monthly releases and flagged with a staleness warning after 35 days.
+
+<Note>
+  The diesel signal is **inverted** before weighting. Rising diesel prices increase carrier operating costs and reduce net carrier entry, so higher fuel prices drag the CMHI down. A fuel price z-score of \+2 subtracts 0.40 points from the composite before normalization.
+</Note>
+
+## How to Read the Score
+
+Use this table to translate a CMHI reading into a procurement posture:
+
+| Regime | Score Range | Carrier Market Condition |
+| --- | --- | --- |
+| **Expanding** | 70–100 | Carriers entering market, payroll rising, fuel costs manageable. Capacity surplus likely; shipper leverage is high. |
+| **Neutral** | 45–69 | Balanced entry and exit. Market in equilibrium. Standard rate negotiation applies. |
+| **Tightening** | 30–44 | Net carrier exits outpacing entries, payroll softening, or fuel spiking. Capacity beginning to compress; rates trending up. |
+| **Contracting** | 0–29 | Significant capacity contraction. Carrier exits accelerating. Spot rates volatile; contract coverage at risk. |
+
+<Note>
+  Read the CMHI as a carrier-capacity momentum gauge, not an absolute capacity count. **Expanding** (above 70) means new capacity is entering faster than it is exiting — useful for locking in favorable contract terms. **Contracting** (below 30) means the opposite — carriers are leaving the market faster than they are entering, and rate pressure is structural, not seasonal. The Tightening band (30–44) is the early-warning zone where procurement action yields the most leverage before spot rates reflect the shift.
+</Note>
+
+## How to Act on the CMHI
+
+<Steps>
+  <Step title="Identify which signal is driving the move">
+    Navigate to **Carrier Market** in the sidebar. The CMHI breakdown panel shows the individual z-score contribution from NAC, BLS payroll, and diesel so you can diagnose whether the shift is driven by authority filings, employment trends, or fuel cost pressure.
+  </Step>
+  <Step title="Assess your contract exposure">
+    Cross-reference the CMHI regime with your active freight contract coverage. Use Ask Ms. Z to run a plain-English query: _"How does the current CMHI affect my open contract renewals?"_
+  </Step>
+  <Step title="Act on Tightening before it reaches Contracting">
+    A CMHI reading in the Tightening band (30–44) typically precedes spot rate increases by 2–4 weeks. Extend contract terms, pre-book capacity on key lanes, or convert spot volume to contract before the Contracting threshold is crossed.
+  </Step>
+  <Step title="Exploit Expanding conditions for contract negotiation">
+    When CMHI is above 70, carriers are competing for freight. Use the Chainomics rate benchmarking view to identify lanes where your current contract rates are above market and bring them to renegotiation.
+  </Step>
+  <Step title="Deploy a CMHI-triggered AI agent">
+    In **AI Agents**, build a no-code agent that monitors CMHI weekly and sends you an email alert whenever the score crosses a regime boundary. Use the built-in **Carrier Market Alert** template as a starting point.
+  </Step>
+</Steps>
+
+## Data Quality Flags
+
+Each CMHI score carries a data quality flag that reflects the freshness and completeness of its inputs:
+
+| Flag | Meaning |
+| --- | --- |
+| `OK` | All three signals ingested within their normal cadence windows. Score is fully computed. |
+| `PARTIAL` | One or more signals is being held from a prior period (e.g., BLS not yet released). Score uses the most recent valid value with staleness noted. |
+| `STALE` | At least one signal exceeds its staleness threshold (BLS \> 35 days, EIA \> 10 days, FMCSA \> 48 hours). Treat the score directionally but do not rely on it for precise timing. |
+
+<Warning>
+  When the data quality flag is **STALE**, the CMHI score is computed from held-over values. The regime label may still be accurate, but the z-score magnitudes are less reliable. Check the **Signal Health Monitor** at `/admin/cmhi-health` for source-level ingestion status.
+</Warning>
+
+## Where to Find CMHI
+
+- **Sidebar** → Carrier Market → Carrier Market Health
+- **Freight Indices Hub** at [chainomics.ai/freight-indices-hub](https://www.chainomics.ai/freight-indices-hub) — compare CMHI against MPAI, PFPI, CBPSI, and SSI in the cross-signal explorer
+- **Ask Ms. Z** — type _"What is the current CMHI?"_ from any page
+
+## Data Attribution
+
+The CMHI is proprietary intellectual property of Chainomics. Underlying raw data is sourced from three US government agencies:
+
+- **Federal Motor Carrier Safety Administration (FMCSA)** — Operating authority grant, reinstatement, and revocation counts from the AuthHist daily difference file
+- **Bureau of Labor Statistics (BLS), US Department of Labor** — Seasonally adjusted truck transportation payroll, CES series CEU4348400001
+- **US Energy Information Administration (EIA)** — Retail on-highway diesel price, weekly US national average, series EMD\_EPD2D\_PTE\_NUS\_DPG
+
+Chainomics does not alter or re-license raw government data values — only normalizes and weights them for the composite score computation.

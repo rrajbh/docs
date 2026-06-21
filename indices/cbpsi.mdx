@@ -1,0 +1,83 @@
+---
+title: "CBPSI: Cross-Border Produce Surge Index for US-Mexico Trade"
+sidebarTitle: "CBPSI"
+description: "CBPSI tracks US–Mexico produce gateway intensity at Nogales, Pharr, and Otay Mesa. High CBPSI scores correlate with longer commercial border wait times."
+keywords: ["CBPSI", "Cross-Border Produce Surge Index", "US-Mexico trade", "Nogales", "Pharr", "Otay Mesa", "border wait times"]
+---
+
+Use the Cross-Border Produce Surge Index (CBPSI) to anticipate wait-time spikes and reefer capacity constraints at US–Mexico produce gateways before they affect your cross-border lanes. This page explains how Chainomics computes the CBPSI, which gateways it monitors, and how freight forwarders and cross-border brokers use it to retime and reroute border crossings.
+
+## What CBPSI Is
+
+The CBPSI is a **0–100 score** measuring the intensity of produce truck crossings at the three primary US–Mexico produce gateways. When large volumes of produce trucks converge on these crossings—especially during seasonal peak periods—commercial border wait times lengthen and northbound reefer capacity tightens.
+
+A rising CBPSI gives you a head start to reroute loads, shift crossing times, or pre-book capacity before carriers and brokers at the border react to the surge.
+
+## The Three Gateways Monitored
+
+Chainomics tracks produce crossing intensity at:
+
+| Gateway | Location | Primary Produce Season |
+| --- | --- | --- |
+| **Nogales, AZ** | Arizona–Sonora border | Winter/spring berries, tomatoes, cucumbers |
+| **Pharr, TX** | Texas–Tamaulipas border | Year-round, peak in citrus and vegetable seasons |
+| **Otay Mesa, CA** | California–Baja California border | Year-round, peak in tomatoes and winter vegetables |
+
+These three gateways account for the majority of US–Mexico fresh produce volume and are the crossings most sensitive to produce-driven congestion.
+
+## The Three Components and Weights
+
+| Component | Weight | What It Measures |
+| --- | --- | --- |
+| **Gateway volume** | 45% | Produce truck crossings counted across all three gateways — the primary signal of raw surge intensity |
+| **Seasonal deviation** | 30% | How the current crossing volume compares to the seasonal norm for that calendar period — isolates unexpected surges from expected seasonal peaks |
+| **Convergence count** | 25% | How many of the three gateways are simultaneously surging — multiple gateways peaking together amplifies total market pressure |
+
+Total weighting: 45% \+ 30% \+ 25% = 100%.
+
+**Data sources:** Land port truck crossing data from **US Customs and Border Protection (CBP)** and **Bureau of Transportation Statistics (BTS)** border entry statistics, supplemented by **USDA AMS** shipping point report intensity. Recomputed daily after CBP and USDA daily releases.
+
+## How to Read the Score
+
+| Band | Score Range | Meaning |
+| --- | --- | --- |
+| **Low** | 0–29 | Cross-border produce flow within normal seasonal range. Reefer capacity adequate at gateways. |
+| **Moderate** | 30–49 | Early volume acceleration at one or more gateways. Monitor for convergence across commodities. |
+| **Elevated** | 50–69 | Multiple commodities surging through border gateways. Reefer capacity likely tightening on cross-border lanes within 1–2 weeks. |
+| **High** | 70–89 | Strong gateway convergence. Expect spot rate increases on southbound repositioning and northbound loaded lanes. |
+| **Critical** | 90–100 | Exceptional cross-border surge. Multiple gateways at peak throughput simultaneously. Capacity crisis on border corridors probable. |
+
+High CBPSI scores correlate directly with **longer commercial vehicle wait times** at the affected gateways. Chainomics surfaces live CBP border wait time data alongside CBPSI so you can see both the leading indicator and the real-time consequence in a single view.
+
+<Tip>
+  Cross-reference CBPSI with the **live border wait times** feed available under the Cross Border section of the sidebar. When CBPSI is in the Elevated or High band _and_ commercial wait times are already above 60 minutes at a gateway, consider rerouting loads to an alternate crossing or shifting departure times to off-peak windows to avoid compounding delays.
+</Tip>
+
+## Relationship to PFPI
+
+CBPSI and PFPI are complementary signals that frequently move together during seasonal produce peaks. A concrete example: during the **Nogales berries season** (February–April), high volumes of strawberries and blackberries move northbound through Nogales, AZ. This drives:
+
+- **PFPI upward** — because berry price velocity and volume acceleration spike in USDA AMS shipping point reports.
+- **CBPSI upward** — because Nogales gateway volume surges above its seasonal norm, often joined by Pharr.
+
+When both indices are elevated simultaneously, the capacity squeeze on produce lanes is more severe than either signal would suggest alone. Use the **Freight Indices Hub cross-signal explorer** to view a lagged correlation chart of PFPI vs. CBPSI and confirm whether the two are converging.
+
+## Key Use Case: Retime and Reroute Border Crossings
+
+Freight forwarders and cross-border brokers use CBPSI to:
+
+1. **Anticipate wait-time spikes 12–24 hours in advance** and notify drivers or dispatch teams before they arrive at the crossing.
+2. **Reroute loads** from a surging gateway (e.g., Nogales) to an alternative (e.g., Pharr) when the convergence count shows only one gateway is spiking.
+3. **Retime crossings** by scheduling loads for early-morning or overnight windows when commercial vehicle queues are shorter.
+4. **Pre-book northbound reefer capacity** on US-side lanes before carriers at the gateway raise rates in response to visible congestion.
+5. **Set automated alerts** — use the Chainomics AI Agent builder with the **Border Wait Times Agent** template and add CBPSI as a secondary trigger condition.
+
+## Where to Find CBPSI
+
+- **Sidebar** → Cross Border → Cross-Border Produce Surge Index
+- **Freight Indices Hub** at [chainomics.ai/freight-indices-hub](https://www.chainomics.ai/freight-indices-hub) — pair CBPSI with PFPI or MPAI in the signal explorer
+- **Ask Ms. Z** — type _"What is the CBPSI for Nogales this week and should I expect longer wait times?"_
+
+## Data Attribution
+
+The CBPSI is proprietary intellectual property of Chainomics. Raw input data is sourced from **US Customs and Border Protection (CBP)**, **Bureau of Transportation Statistics (BTS)**, and **USDA Agricultural Marketing Service (AMS)**. Chainomics normalizes and weights these values for display but does not alter or re-license the underlying government data.

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "CHAINOMICS.AI",
+  "theme": "mint",
+  "logo": {
+    "light": "/images/ChainomicsLogo_Main.svg",
+    "dark": "/images/ChainomicsLogo_Main.svg"
+  },
+  "favicon": {
+    "light": "/images/ChainomicsLogo_Main.svg",
+    "dark": "https://media.brand.dev/fb9ca0c6-e572-43f1-8205-108c2d7377e2.jpg"
+  },
+  "colors": {
+    "primary": "#18968A",
+    "light": "#24DAC8",
+    "dark": "#0c0c0c"
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Go to Chainomics",
+      "href": "https://www.chainomics.ai"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "account-setup",
+              "credits-and-pricing"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/risk-signals",
+              "features/freight-indices",
+              "features/ai-workforce",
+              "features/analyze-risks",
+              "features/carrier-intelligence"
+            ]
+          },
+          {
+            "group": "Tariff & Trade",
+            "pages": [
+              "trade/tariff-intelligence",
+              "trade/usmca-eligibility",
+              "trade/document-risk-scanner"
+            ]
+          },
+          {
+            "group": "Proprietary Indices",
+            "pages": [
+              "indices/overview",
+              "indices/mpai",
+              "indices/pfpi",
+              "indices/cbpsi",
+              "indices/ssi",
+              "indices/cmhi",
+              "indices/nai"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/tms-integrations",
+              "integrations/data-import"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/glossary",
+              "reference/methodology",
+              "reference/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "description": "Chainomics AI aggregates 30+ real-time logistics signals—freight indexes, port congestion, border wait times, diesel prices, weather, labor strikes, tariffs, and more—into a single intelligence layer. Deploy custom AI agents, predict shipment disruptions before they hit, and eliminate spreadsheet chaos across your supply chain.",
+  "redirects": [
+    {
+      "source": "/features/ai-agents",
+      "destination": "/features/ai-workforce",
+      "permanent": true
+    }
+  ]
+}

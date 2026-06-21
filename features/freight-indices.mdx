@@ -1,0 +1,96 @@
+---
+title: "Track Live Freight Market Indices and Correlations"
+sidebarTitle: "Freight Indices"
+description: "Track 12 cited freight indices across ocean, trucking, air, and rail—plus six proprietary Chainomics indices—with correlation and decomposition tools."
+keywords: ["freight indices", "WCI", "FBX", "Cass", "DAT", "ocean rates", "trucking rates", "correlation analysis"]
+---
+
+Chainomics tracks **12 cited freight market indices** spanning every major mode: surface, ocean, air, rail, and produce. Rather than checking DAT, the Baltic Exchange, and Drewry separately, you monitor all indices in one workspace—and a **Composite Freight Pressure score** fuses them into a single actionable number that AI agents use to time tenders, bids, and capacity moves.
+
+This page covers the indices Chainomics tracks, the tools in the **Freight Indices Hub**, the six proprietary indices computed in-house, and the free public resources available without sign-up.
+
+---
+
+## Indices Chainomics tracks
+
+| Category | Indices |
+| --- | --- |
+| **Container / Ocean** | Drewry World Container Index (WCI), Baltic Dry Index (BDI) |
+| **Trucking (North America)** | US Truckload Spot Index (TSI), Loadlink Canadian Index (LCI) |
+| **Mexico Surface** | Mexican Freight Index (IMAI) |
+| **Air** | TAC Air Freight Index |
+| **Rail** | AAR Rail Carloads |
+| **Macro** | Cass Freight Index, Logistics Managers Index (LMI) |
+| **Produce** | Produce Freight Pressure Index (PFPI), Cross-Border Produce Surge Index (CBPSI) |
+| **Maritime Port Activity** | Maritime Port Activity Index (MPAI) |
+| **Carrier Market** | Carrier Market Health Index (CMHI) |
+| **Social Sentiment** | Social Sentiment Index (SSI) |
+| **Nearshoring** | Nearshoring Activity Index (NAI) |
+
+Every index links back to its publishing body (DAT, Baltic Exchange, Drewry, INEGI, etc.) so you always know the primary source behind each data point.
+
+---
+
+## Freight Indices Hub
+
+The **Freight Indices Hub** at `/freight-indices-hub` is Chainomics' analytical workspace for understanding how signals relate to each other over time. It has five tabs:
+
+<Tabs>
+  <Tab title="Explore Signals">
+    The **Explore Signals** tab is an interactive cross-signal explorer. Select any two registered indices as a pair and render a **lagged correlation chart** showing how one signal leads or lags the other. Ms. Z generates an AI narrative summary alongside the chart, explaining the relationship in plain English.
+
+    Use this tab to answer questions like: _"Does a rising WCI predict TSI movement 2–3 weeks later?"_ or _"Is CBPSI leading or lagging border wait times at Laredo?"_
+  </Tab>
+  <Tab title="Decomposition">
+    The **Decomposition** tab runs **STL (Seasonal-Trend decomposition using Loess)** on any registered freight index. Configure the decomposition period and detrending options to separate a signal into its seasonal, trend, and residual components.
+
+    This is useful for distinguishing true market shifts from seasonal noise—for example, identifying whether a PFPI spike is a genuine capacity crunch or a predictable spring produce surge.
+  </Tab>
+  <Tab title="Correlation Matrix">
+    The **Correlation Matrix** tab renders a **full pairwise heatmap** of all registered indices. Three configuration options refine the analysis:
+
+    - **Lag**: shift one signal forward or backward in time (in weeks) before computing correlation
+    - **Sign filter**: show only positive correlations, only negative, or both
+    - **Significance threshold**: hide cells that don't meet a minimum statistical significance level
+
+    Click any cell in the matrix to jump to the Explore Signals tab pre-loaded with that pair.
+  </Tab>
+  <Tab title="Network Graph">
+    The **Network Graph** tab renders a **force-directed signal network** where each node is a registered index and each edge represents a statistically significant lagged correlation. Edge thickness and color reflect correlation strength and sign.
+
+    Drag nodes to rearrange the layout manually. Filter the displayed edges by minimum correlation strength, sign (positive/negative), and stability window to reduce visual clutter. Use this view to spot clusters of co-moving signals at a glance—for example, seeing that WCI, CBPSI, and border wait times all move together during produce season.
+  </Tab>
+  <Tab title="Engine Status">
+    The **Engine Status** tab shows the real-time health of the Freight Indices Hub data pipeline: registry counts, last-update timestamps for each registered index, and any signals that have not refreshed within their expected cadence. Use this tab to verify data freshness before acting on a correlation or decomposition result.
+  </Tab>
+</Tabs>
+
+---
+
+## Proprietary indices
+
+Chainomics computes six indices in-house from public data sources. These are not available from any third-party provider.
+
+| Index | What it measures |
+| --- | --- |
+| **MPAI** — Maritime Port Activity Index | Composite 0–100 score for US port activity, derived from 9 BTS indicators (vessel calls, container throughput, dwell time, berth utilization, rail-dray volumes). Score \>70 signals congestion risk. Updated weekly. |
+| **PFPI** — Produce Freight Pressure Index | 0–100 score predicting capacity tightening in produce-heavy corridors, computed from USDA AMS data. PFPI rising above 65 typically precedes truckload spot-rate spikes by 5–10 days. |
+| **CBPSI** — Cross-Border Produce Surge Index | 0–100 score for US-Mexico produce gateway intensity across Nogales (AZ), Pharr (TX), and Otay Mesa (CA). High CBPSI correlates with longer commercial border wait times. |
+| **SSI** — Social Sentiment Index | Twice-daily Reddit sentiment aggregation from r/logistics, r/Truckers, r/freight, and r/supplychain. Returns Bullish / Bearish / Neutral breakdowns per tracked company. |
+| **CMHI** — Carrier Market Health Index | Composite 0–100 score for US truckload carrier market health, derived from FMCSA net authority change, BLS truck payroll, and EIA diesel price. Above 70 signals expanding capacity; below 30 signals contraction. Updated weekly. |
+| **NAI** — Nearshoring Activity Index | Monthly signed composite (−100 to \+100) measuring manufacturing supply chain migration from Asia into Mexico. A persistent positive NAI forecasts sustained northbound freight demand on Laredo, El Paso, and Nogales corridors over a 6–18 month horizon. |
+
+For full methodology details on each proprietary index, see the [Proprietary Indices](/indices/overview) section.
+
+---
+
+## Free public resources
+
+<Tip>
+  The **Freight Market Dashboard** at `/freight-market-dashboard` requires no sign-up and no credit card. It displays the Chainomics Maritime Health Index (CMHI), diesel price deviation, OTRI, border wait time summary, Global Freight Sentiment Index (GFSI), and a weekly intelligence brief from Ms. Z. Bookmark it for a free daily market pulse.
+</Tip>
+
+Two additional public tools are available without authentication:
+
+- **Freight Market Dashboard** (`/freight-market-dashboard`) — CMHI, diesel deviation, OTRI, border waits, GFSI, and Ms. Z weekly brief. No sign-up required.
+- **Multi-Agent Risk Prediction** (`/multi-agent-risk-prediction`, public alpha) — A configurable 3-round multi-agent simulation that synthesizes signals into a structured risk prediction. Each agent focuses on a different signal domain; their outputs are fused into a final structured synthesis.
